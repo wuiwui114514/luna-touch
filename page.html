@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#42358f">
+<title>月糖岛 · 指尖解压乐园</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
+body{--ink:#463370;--glass:#ffffff21;margin:0;background:linear-gradient(#352e80 0%,#6857c6 35%,#ac8ae8 58%,#ffc1dc 85%,#c19cec);color:white;font:600 15px/1.4 system-ui,sans-serif;height:100vh;height:100dvh;overflow:hidden;overscroll-behavior:none}
+button{font:inherit;color:inherit;border:none;background:none;cursor:pointer;padding:0;touch-action:manipulation;transition:transform .16s,background .16s}
+button:active{transform:scale(.91)}button:focus-visible{outline:3px solid #ffda8b}
+svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round;stroke-width:1.9;vertical-align:middle}
+#sky{position:absolute;width:100%;height:100%;pointer-events:none}
+#app{position:relative;max-width:640px;height:100%;margin:auto;display:flex;flex-direction:column;align-items:center;padding:max(14px,env(safe-area-inset-top)) 14px max(16px,env(safe-area-inset-bottom))}
+header{display:flex;align-items:center;width:100%;gap:9px}
+.brand{display:flex;align-items:center;gap:7px;margin-right:auto;letter-spacing:2px;font-size:19px;font-weight:850;text-shadow:0 2px 4px #32166940}
+.brand svg{width:35px;height:35px;stroke:none}
+.round,#bar button,#stats{background:var(--glass);border:1px solid #ffffff55;border-radius:30px;display:flex;align-items:center;justify-content:center;box-shadow:inset 0 1px 2px #ffffff1c,0 3px 10px #3825700d}
+.round{width:42px;height:42px}
+.round.off{opacity:.64;position:relative}.off:after{content:'';position:absolute;width:25px;height:2px;transform:rotate(46deg);background:currentColor;box-shadow:0 0 0 1px #6654ac}
+#intro{text-align:center;margin-top:clamp(12px,4vh,55px);pointer-events:none;text-shadow:0 2px 7px #36247438}
+h1{font-size:clamp(26px,4.1vh,40px);letter-spacing:3px;margin:0;font-weight:900}
+h1:before,h1:after{content:'✦';color:#ffe69a;font-size:.45em;display:inline-block;margin:0 14px;vertical-align:middle}
+#hint{font-size:14px;font-weight:500;letter-spacing:1px;margin:6px 0 0;color:#fcf5ff}
+main{position:relative;flex:auto;min-height:0;width:calc(100% + 28px);touch-action:none;cursor:grab;isolation:isolate}
+main:active{cursor:grabbing}
+main canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#notice{position:absolute;left:50%;bottom:2%;transform:translateX(-50%);white-space:nowrap;border-radius:24px;padding:8px 18px;background:#372467cc;pointer-events:none;opacity:0;transition:opacity .2s;font-size:14px}
+#bar{display:flex;align-items:center;justify-content:center;gap:12px;margin:4px 0 clamp(12px,2.5vh,25px)}
+#bar button,#stats{height:42px;gap:7px;padding:0 17px;background:#51349777;border-color:#ffffff73;font-size:14px;backdrop-filter:blur(12px)}
+#bar button svg{width:18px;height:18px}
+#stats{color:#fff1c2}#bar button[hidden],#stats[hidden],[hidden]{display:none!important}
+nav{display:flex;width:min(100%,504px);background:linear-gradient(165deg,#fffcffef,#eee7fff2);border-radius:29px;box-shadow:0 12px 32px #5e439044,inset 0 -3px 0 #cdbff1;border:1px solid #fff;padding:6px;gap:2px;color:#6b5a94}
+nav button{flex:1;min-width:0;padding:5px 0 8px;border-radius:22px;font-size:12px;font-weight:700;letter-spacing:.5px}
+nav .active{color:#5833af;background:linear-gradient(#d3bdff,#e5d9ff);box-shadow:inset 0 1px 4px #ad90ef7a}
+nav canvas,.grid canvas{display:block;margin:auto;width:46px;height:43px;object-fit:contain}
+#all svg{display:block;margin:7px auto 6px;width:30px;height:30px;color:#8661cf;stroke-width:2}
+#overlay{position:absolute;inset:0;background:#1e124886;backdrop-filter:blur(10px);z-index:3;display:grid;place-items:center;padding:16px}
+.panel{width:min(100%,420px);max-height:100%;overflow:auto;border:1px solid white;border-radius:32px;background:linear-gradient(145deg,#fff9ff,#ece4ff);color:var(--ink);padding:18px 17px 20px;box-shadow:0 18px 70px #30175e55}
+.panel header{justify-content:space-between;padding:0 2px 12px 5px}h2{margin:0;font-size:21px}.panel .round{width:34px;height:34px;background:#e5dcfa}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.grid button{background:#ffffffbd;border-radius:20px;padding:8px 0 11px;font-weight:700;font-size:14px;border:1px solid white;box-shadow:0 3px 0 #ddd1f2}
+.grid .active{border-color:#a37beb;background:#e7d9ff}
+.grid canvas{height:clamp(35px,8vh,71px);width:80px}
+#fail{position:absolute;inset:40% 10% auto;text-align:center;font-size:17px}
+@media(max-height:670px){#app{padding-top:max(6px,env(safe-area-inset-top));padding-bottom:max(7px,env(safe-area-inset-bottom))}#intro{margin-top:4px}#hint{margin-top:0}#bar{margin:1px 0 7px}#bar button,#stats{height:36px}.round{height:37px;width:37px}nav canvas{height:32px}#all svg{height:22px;margin:5px auto}nav button{padding:2px 0 4px}}
+@media(orientation:landscape) and (max-height:550px){#app{max-width:920px;padding:6px 88px 6px 158px}header,#intro,#bar{position:absolute;left:8px;width:145px}header{top:10px;flex-wrap:wrap;justify-content:center}.brand{width:100%;justify-content:center;margin:auto}#intro{top:36%;margin:0}h1{font-size:21px;letter-spacing:0}h1:before,h1:after{display:none}#hint{font-size:12px;margin:6px}#bar{bottom:2px;gap:4px;flex-wrap:wrap}#bar button,#stats{padding:0 8px;height:31px}nav{position:absolute;right:6px;top:6px;height:calc(100% - 12px);width:68px;flex-direction:column;padding:3px;gap:0}nav button{font-size:11px;line-height:1.2}nav canvas{height:clamp(16px,11vh,37px)}main{width:100%}.panel{width:min(100%,620px)}.grid{grid-template-columns:repeat(4,1fr)}}
+</style>
+</head>
+<body>
+<canvas id="sky"></canvas>
+<div id="app">
+<header>
+<div class="brand"><svg viewBox="0 0 40 40"><defs><linearGradient id="gold" x2=".25" y2="1"><stop stop-color="#fff7bd"/><stop offset="1" stop-color="#ffbc55"/></linearGradient></defs><path fill="url(#gold)" d="M21 2a18 18 0 1 0 16 23A15 15 0 0 1 21 2Z"/><path fill="#fff5b6" d="M30 2Q31 10 39 11Q31 12 30 20Q29 12 21 11Q29 10 30 2"/></svg>月糖岛</div>
+<button id="vibe" class="round" aria-label="触感反馈"><svg viewBox="0 0 24 24"><rect x="7" y="3" width="10" height="18" rx="3"/><path d="M4 7v10M1 10v4M20 7v10M23 10v4M11 18h2"/></svg></button>
+<button id="sound" class="round" aria-label="音效"><svg viewBox="0 0 24 24"><path d="M3 9h4l5-5v16l-5-5H3zM16 8q4 4 0 8M19 5q7 7 0 14"/></svg></button>
+</header>
+<div id="intro"><h1>月光软糖兔</h1><p id="hint">正在唤醒小兔…</p></div>
+<main aria-label="触摸游戏区"><canvas id="base"></canvas><canvas id="world"></canvas><canvas id="fx"></canvas><div id="notice" role="status"></div></main>
+<div id="bar">
+<div id="stats" hidden></div>
+<button id="action"></button>
+<button id="reset"><svg viewBox="0 0 24 24"><path d="M3 10a9 9 0 1 1 1 6M3 4v6h6"/></svg>重玩</button>
+</div>
+<nav aria-label="切换玩具"></nav>
+</div>
+<div id="overlay" hidden><section class="panel" role="dialog" aria-modal="true" aria-label="玩具箱"><header><h2>我的玩具箱</h2><button class="round" id="close" aria-label="关闭"><svg viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></svg></button></header><div class="grid"></div></section></div>
+<div id="fail" hidden>载入失败，请用手机浏览器重新打开</div>
+<!--scripts-->
+</body></html>
